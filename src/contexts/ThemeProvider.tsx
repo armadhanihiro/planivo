@@ -1,20 +1,15 @@
 import {
-    createContext,
-    useContext,
     useEffect,
     useState,
     type ReactNode,
 } from "react";
 
-type Theme = "light" | "dark" | "system";
+import {
+    ThemeContext,
+    type Theme,
+    type ResolvedTheme,
+} from "./ThemeContext";
 
-type ThemeContextType = {
-    theme: Theme;
-    resolvedTheme: "light" | "dark";
-    setTheme: (theme: Theme) => void;
-};
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const THEME_STORAGE_KEY = "planivo-theme";
 
 function getStoredTheme(): Theme {
@@ -31,18 +26,20 @@ function getStoredTheme(): Theme {
     return "system";
 }
 
-function getSystemTheme(): "light" | "dark" {
+function getSystemTheme(): ResolvedTheme {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+export function ThemeProvider({ children }: { children: ReactNode; }) {
     const [theme, setTheme] = useState<Theme>(getStoredTheme);
-    const [systemTheme, setSystemTheme] = useState<"light" | "dark">(getSystemTheme);
+    const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme);
     const resolvedTheme = theme === "system" ? systemTheme : theme;
 
     useEffect(() => {
         const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-        const handleChange = (event: MediaQueryListEvent) => { setSystemTheme(event.matches ? "dark" : "light"); };
+        const handleChange = (event: MediaQueryListEvent) => {
+            setSystemTheme(event.matches ? "dark" : "light");
+        };
 
         mediaQuery.addEventListener("change", handleChange);
 
@@ -53,36 +50,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         const root = document.documentElement;
-
         root.classList.toggle("dark", resolvedTheme === "dark");
         root.style.colorScheme = resolvedTheme;
 
         try {
             localStorage.setItem(THEME_STORAGE_KEY, theme);
         } catch {
-        // Theme still works when storage is unavailable.
+            // Theme still works when storage is unavailable.
         }
     }, [theme, resolvedTheme]);
 
     return (
-        <ThemeContext.Provider
-            value={{
-                theme,
-                resolvedTheme,
-                setTheme,
-            }}
-        >
+        <ThemeContext.Provider value={{theme, resolvedTheme, setTheme}}>
             {children}
         </ThemeContext.Provider>
     );
-}
-
-export function useTheme() {
-    const context = useContext(ThemeContext);
-
-    if (!context) {
-        throw new Error("useTheme must be used within ThemeProvider");
-    }
-
-    return context;
 }
