@@ -25,9 +25,9 @@ export default function Sidebar() {
                 </div>
 
                 <div>
-                    <h1 className="text-xl font-bold tracking-tight">Earnivo</h1>
+                    <h1 className="text-xl font-bold tracking-tight">Planivo</h1>
                     <p className="text-xs text-slate-500 dark:text-zinc-400">
-                        Earnings Intelligence
+                        Personal finance
                     </p>
                 </div>
             </div>
@@ -52,7 +52,7 @@ export default function Sidebar() {
             </nav>
 
             <div className="mt-auto px-3 text-xs text-slate-400 dark:text-zinc-600">
-                Earnivo © 2026
+                Planivo © 2026
             </div>
         </aside>
     );
