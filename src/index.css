@@ -2,27 +2,202 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  font-family: Inter, system-ui, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+/* ========================================
+   PLANIVO DESIGN TOKENS
+   ======================================== */
 
-  background-color: #f8fafc;
-  color: #0f172a;
+:root {
+  color-scheme: light;
+
+  /* Core surfaces */
+  --planivo-canvas: #f7f8f5;
+  --planivo-surface: #ffffff;
+  --planivo-surface-raised: #ffffff;
+  --planivo-surface-hover: #f0f3ef;
+
+  /* Text */
+  --planivo-foreground: #202923;
+  --planivo-muted: #647169;
+  --planivo-subtle: #707c74;
+
+  /* Borders */
+  --planivo-border: #e2e7e2;
+  --planivo-border-strong: #cbd5ce;
+
+  /* Brand */
+  --planivo-primary: #183f35;
+  --planivo-primary-hover: #123229;
+  --planivo-primary-foreground: #ffffff;
+  --planivo-primary-soft: #e8f0eb;
+
+  /* Financial semantics */
+  --planivo-positive: #18734b;
+  --planivo-positive-soft: #e8f4ed;
+  --planivo-negative: #b93838;
+  --planivo-negative-soft: #fbecec;
+  --planivo-warning: #93600f;
+  --planivo-warning-soft: #fff4df;
+  --planivo-info: #35668d;
+  --planivo-info-soft: #eaf2f8;
+
+  /* Spending classifications */
+  --planivo-needs: #38785e;
+  --planivo-wants: #7185ad;
+  --planivo-obligations: #c49a52;
+  --planivo-unclassified: #9ba69f;
+
+  /* Focus */
+  --planivo-focus: #38785e;
+
+  /* Shadows */
+  --planivo-shadow-sm: 0 1px 2px rgb(20 40 30 / 0.04);
+  --planivo-shadow-md: 0 4px 16px rgb(20 40 30 / 0.06);
 }
+
+/* ========================================
+   DARK THEME
+   ======================================== */
 
 .dark {
-  background-color: #09090b;
-  color: #fafafa;
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --planivo-canvas: #111715;
+  --planivo-surface: #1b2420;
+  --planivo-surface-raised: #202b25;
+  --planivo-surface-hover: #25312a;
+
+  /* Text */
+  --planivo-foreground: #edf2ee;
+  --planivo-muted: #a0aea5;
+  --planivo-subtle: #8b9a90;
+
+  /* Borders */
+  --planivo-border: #303c35;
+  --planivo-border-strong: #45534a;
+
+  /* Brand */
+  --planivo-primary: #6bc49a;
+  --planivo-primary-hover: #82d2ab;
+  --planivo-primary-foreground: #10271d;
+  --planivo-primary-soft: #23392e;
+
+  /* Financial semantics */
+  --planivo-positive: #72c99d;
+  --planivo-positive-soft: #203a2c;
+  --planivo-negative: #f08d8d;
+  --planivo-negative-soft: #3b2525;
+  --planivo-warning: #e6bc72;
+  --planivo-warning-soft: #392f20;
+  --planivo-info: #91b9df;
+  --planivo-info-soft: #223341;
+
+  /* Spending classifications */
+  --planivo-needs: #6bc49a;
+  --planivo-wants: #91a5cc;
+  --planivo-obligations: #d8b16c;
+  --planivo-unclassified: #77877d;
+
+  /* Focus */
+  --planivo-focus: #6bc49a;
+
+  /* Shadows */
+  --planivo-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.12);
+  --planivo-shadow-md: 0 4px 16px rgb(0 0 0 / 0.18);
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+/* ========================================
+   TAILWIND THEME MAPPING
+   ======================================== */
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-canvas: var(--planivo-canvas);
+  --color-surface: var(--planivo-surface);
+  --color-surface-raised: var(--planivo-surface-raised);
+  --color-surface-hover: var(--planivo-surface-hover);
+
+  --color-foreground: var(--planivo-foreground);
+  --color-muted: var(--planivo-muted);
+  --color-subtle: var(--planivo-subtle);
+
+  --color-border: var(--planivo-border);
+  --color-border-strong: var(--planivo-border-strong);
+
+  --color-primary: var(--planivo-primary);
+  --color-primary-hover: var(--planivo-primary-hover);
+  --color-primary-foreground: var(--planivo-primary-foreground);
+  --color-primary-soft: var(--planivo-primary-soft);
+
+  --color-positive: var(--planivo-positive);
+  --color-positive-soft: var(--planivo-positive-soft);
+
+  --color-negative: var(--planivo-negative);
+  --color-negative-soft: var(--planivo-negative-soft);
+
+  --color-warning: var(--planivo-warning);
+  --color-warning-soft: var(--planivo-warning-soft);
+
+  --color-info: var(--planivo-info);
+  --color-info-soft: var(--planivo-info-soft);
+
+  --color-needs: var(--planivo-needs);
+  --color-wants: var(--planivo-wants);
+  --color-obligations: var(--planivo-obligations);
+  --color-unclassified: var(--planivo-unclassified);
+
+  --color-focus: var(--planivo-focus);
+
+  --shadow-panel: var(--planivo-shadow-sm);
+  --shadow-elevated: var(--planivo-shadow-md);
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --radius-feature: 1rem;
 }
 
-button {
-  cursor: pointer;
+/* ========================================
+   GLOBAL BASE STYLES
+   ======================================== */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    background-color: var(--planivo-canvas);
+    color: var(--planivo-foreground);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--planivo-focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--planivo-primary-soft);
+    color: var(--planivo-foreground);
+  }
 }
