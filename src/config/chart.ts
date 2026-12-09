@@ -32,3 +32,32 @@ export const CHART_CONFIG = {
         left: 0,
     },
 } as const;
+
+export const SPENDING_CHART_COLORS = {
+    other: "var(--planivo-unclassified)",
+    surface: "var(--planivo-surface)",
+    foreground: "var(--planivo-foreground)",
+    muted: "var(--planivo-muted)",
+    border: "var(--planivo-border)",
+} as const;
+
+export const SPENDING_CHART_CONFIG = {
+    innerRadius: "65%",
+    outerRadius: "88%",
+    paddingAngle: 1.5,
+    startAngle: 90,
+    endAngle: -270,
+    strokeWidth: 2,
+    animationDuration: 250,
+    height: {
+        compact: 220,
+        default: 260,
+        expanded: 280,
+    },
+    margin: {
+        top: 8,
+        right: 8,
+        bottom: 8,
+        left: 8,
+    },
+} as const;

@@ -22,7 +22,7 @@ function FinancialMetric({ label, value, description, valueClassName = "text-for
                 {label}
             </dt>
 
-            <dd className={`mt-2 break-words text-metric tabular-nums ${valueClassName}`}>
+            <dd className={`mt-2 break-words text-[clamp(1rem,5.5vw,1.5rem)] leading-tight font-semibold tracking-tight tabular-nums ${valueClassName}`}>
                 {value}
             </dd>
 
