@@ -5,6 +5,7 @@ import type { FinancialOverview, AccountOverview } from "../types/financialOverv
 import { assertValidFinancialDataset } from "../lib/datasetValidation";
 import { calculateAccountBalances } from "../lib/accountBalance";
 import { calculateCashFlowByPeriod } from "../lib/cashFlow";
+import { calculateCashFlowSeriesByPeriod } from "../lib/cashFlowSeries";
 import { calculateExpenseAnalytics } from "../lib/expenseAnalytics";
 import { filterTransactionsByDateRange } from "../lib/transactions";
 import { getTodayDate, isValidDateString } from "../lib/date";
@@ -17,6 +18,7 @@ export function getFinancialOverview(dataset: FinancialDataset, period: PeriodSe
 
     assertValidFinancialDataset(dataset, {referenceDate});
 
+    // Account balances as of the reference date.
     const accountBalances = calculateAccountBalances(
         dataset.accounts,
         dataset.transactions,
@@ -27,7 +29,6 @@ export function getFinancialOverview(dataset: FinancialDataset, period: PeriodSe
     );
 
     const accountIndex = new Map(dataset.accounts.map((account) => [account.id, account]));
-
     const accounts: AccountOverview[] = accountBalances.map((balance) => {
         const account = accountIndex.get(balance.accountId);
 
@@ -42,7 +43,14 @@ export function getFinancialOverview(dataset: FinancialDataset, period: PeriodSe
     });
 
     const totalBalanceMinor = sumMoney(accountBalances.map((balance) => balance.balanceMinor));
+
+    // Cash flow summary for the selected period.
     const cashFlowReport = calculateCashFlowByPeriod(dataset.transactions, period, referenceDate);
+
+    // Time-series data for the selected period.
+    const cashFlowSeries = calculateCashFlowSeriesByPeriod(dataset.transactions, period, referenceDate);
+
+    // Transactions belonging to the selected period.
     const periodTransactions = cashFlowReport.range === null ? dataset.transactions : filterTransactionsByDateRange(dataset.transactions, cashFlowReport.range);
     const expenseAnalytics = calculateExpenseAnalytics(periodTransactions, dataset.categories);
 
@@ -53,6 +61,7 @@ export function getFinancialOverview(dataset: FinancialDataset, period: PeriodSe
         totalBalanceMinor,
         accounts,
         cashFlow: cashFlowReport.summary,
+        cashFlowSeries,
         expenseAnalytics,
     };
 }

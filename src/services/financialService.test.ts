@@ -192,3 +192,121 @@ describe("getFinancialOverview", () => {
         expect(demoDataset).toEqual(original);
     });
 });
+
+describe("getFinancialOverview — cash flow series", () => {
+    const referenceDate = "2026-11-30";
+
+    it("includes cash flow series in the financial overview", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "month" }, referenceDate);
+
+        expect(overview.cashFlowSeries).toBeDefined();
+        expect(overview.cashFlowSeries.currency).toBe(overview.currency);
+        expect(overview.cashFlowSeries.granularity).toBe("day");
+    });
+
+    it("generates 30 daily points for November 2026", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "month" }, referenceDate);
+
+        expect(overview.cashFlowSeries.points).toHaveLength(30);
+        expect(overview.cashFlowSeries.range).toEqual(overview.range);
+    });
+
+    it("matches total income with the cash flow summary", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "month" }, referenceDate);
+        const totalIncome = overview.cashFlowSeries.points.reduce((total, point) => total + point.incomeMinor, 0);
+
+        expect(totalIncome).toBe(overview.cashFlow.incomeMinor);
+        expect(totalIncome).toBe(540000);
+    });
+
+    it("matches total expenses with the cash flow summary", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "month" }, referenceDate);
+        const totalExpenses = overview.cashFlowSeries.points.reduce((total, point) => total + point.expenseMinor, 0);
+
+        expect(totalExpenses).toBe(overview.cashFlow.expenseMinor);
+        expect(totalExpenses).toBe(238000);
+    });
+
+    it("matches net cash flow with the cash flow summary", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "month" }, referenceDate);
+        const totalNetCashFlow = overview.cashFlowSeries.points.reduce((total, point) => total + point.netCashFlowMinor, 0);
+
+        expect(totalNetCashFlow).toBe(overview.cashFlow.netCashFlowMinor);
+        expect(totalNetCashFlow).toBe(302000);
+    });
+
+    it("preserves transaction counts across the series", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "month" }, referenceDate);
+
+        const totals = overview.cashFlowSeries.points.reduce(
+            (result, point) => ({
+                incomeCount: result.incomeCount + point.incomeCount,
+                expenseCount: result.expenseCount + point.expenseCount,
+                transferCount: result.transferCount + point.transferCount,
+                transactionCount: result.transactionCount + point.transactionCount,
+            }),
+            {
+                incomeCount: 0,
+                expenseCount: 0,
+                transferCount: 0,
+                transactionCount: 0,
+            }
+        );
+
+        expect(totals).toEqual({
+            incomeCount: overview.cashFlow.incomeCount,
+            expenseCount: overview.cashFlow.expenseCount,
+            transferCount: overview.cashFlow.transferCount,
+            transactionCount: overview.cashFlow.transactionCount,
+        });
+        expect(totals.transactionCount).toBe(25);
+        expect(totals.transferCount).toBe(3);
+    });
+
+    it("generates an empty-activity point for today", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "today" }, referenceDate);
+
+        expect(overview.cashFlowSeries.points).toHaveLength(1);
+
+        expect(overview.cashFlowSeries.points[0]).toMatchObject({
+            startDate: referenceDate,
+            endDate: referenceDate,
+            incomeMinor: 0,
+            expenseMinor: 0,
+            netCashFlowMinor: 0,
+            transactionCount: 0,
+        });
+        expect(overview.totalBalanceMinor).toBe(1167000);
+    });
+
+    it("generates seven daily points for this week", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "week" }, referenceDate);
+
+        expect(overview.cashFlowSeries.points).toHaveLength(7);
+        expect(overview.cashFlowSeries.range).toEqual(overview.range);
+        expect(overview.cashFlowSeries.points.every((point) => point.transactionCount === 0)).toBe(true);
+    });
+
+    it("uses monthly granularity for all-time reporting", () => {
+        const overview = getFinancialOverview(demoDataset, { type: "all" }, referenceDate);
+
+        expect(overview.cashFlowSeries.granularity).toBe("month");
+        expect(overview.cashFlowSeries.points).toHaveLength(1);
+        expect(overview.cashFlowSeries.points[0]).toMatchObject({
+            incomeMinor: 540000,
+            expenseMinor: 238000,
+            netCashFlowMinor: 302000,
+            transactionCount: 25,
+        });
+    });
+
+    it("keeps account balances independent of chart granularity", () => {
+        const monthlyOverview = getFinancialOverview(demoDataset, { type: "month" }, referenceDate);
+        const allTimeOverview = getFinancialOverview(demoDataset, { type: "all" }, referenceDate);
+
+        expect(monthlyOverview.cashFlowSeries.granularity).toBe("day");
+        expect(allTimeOverview.cashFlowSeries.granularity).toBe("month");
+        expect(monthlyOverview.totalBalanceMinor).toBe(allTimeOverview.totalBalanceMinor);
+        expect(monthlyOverview.accounts).toEqual(allTimeOverview.accounts);
+    });
+});

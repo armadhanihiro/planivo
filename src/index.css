@@ -52,6 +52,21 @@
   /* Shadows */
   --planivo-shadow-sm: 0 1px 2px rgb(20 40 30 / 0.04);
   --planivo-shadow-md: 0 4px 16px rgb(20 40 30 / 0.06);
+  
+  /* Chart colors */
+  --planivo-chart-income: #38785e;
+  --planivo-chart-expense: #c49a52;
+  --planivo-chart-net: var(--planivo-primary);
+
+  /* Chart structure */
+  --planivo-chart-grid: var(--planivo-border);
+  --planivo-chart-axis: var(--planivo-muted);
+  --planivo-chart-cursor: var(--planivo-surface-hover);
+
+  /* Chart tooltip */
+  --planivo-chart-tooltip: var(--planivo-surface-raised);
+  --planivo-chart-tooltip-border: var(--planivo-border);
+  --planivo-chart-tooltip-shadow: var(--planivo-shadow-md);
 }
 
 /* ========================================
@@ -104,6 +119,21 @@
   /* Shadows */
   --planivo-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.12);
   --planivo-shadow-md: 0 4px 16px rgb(0 0 0 / 0.18);
+
+  /* Chart colors */
+  --planivo-chart-income: #6bc49a;
+  --planivo-chart-expense: #d8b16c;
+  --planivo-chart-net: var(--planivo-primary);
+
+  /* Chart structure */
+  --planivo-chart-grid: var(--planivo-border);
+  --planivo-chart-axis: var(--planivo-muted);
+  --planivo-chart-cursor: var(--planivo-surface-hover);
+
+  /* Chart tooltip */
+  --planivo-chart-tooltip: var(--planivo-surface-raised);
+  --planivo-chart-tooltip-border: var(--planivo-border);
+  --planivo-chart-tooltip-shadow: var(--planivo-shadow-md);
 }
 
 /* ========================================
@@ -187,6 +217,20 @@
   --text-caption: 0.75rem;
   --text-caption--line-height: 1.5;
   --text-caption--font-weight: 400;
+
+  /* Chart semantic colors */
+  --color-chart-income: var(--planivo-chart-income);
+  --color-chart-expense: var(--planivo-chart-expense);
+  --color-chart-net: var(--planivo-chart-net);
+
+  --color-chart-grid: var(--planivo-chart-grid);
+  --color-chart-axis: var(--planivo-chart-axis);
+  --color-chart-cursor: var(--planivo-chart-cursor);
+
+  --color-chart-tooltip: var(--planivo-chart-tooltip);
+  --color-chart-tooltip-border: var(--planivo-chart-tooltip-border);
+
+  --shadow-chart-tooltip: var(--planivo-chart-tooltip-shadow);
 }
 
 /* ========================================

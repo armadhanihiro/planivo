@@ -3,6 +3,7 @@ import type { DateRange } from "./date";
 import type { Account } from "./account";
 import type { AccountBalance } from "./balance";
 import type { CashFlowSummary } from "./cashFlow";
+import type { CashFlowSeries } from "./cashFlowSeries";
 import type { ExpenseAnalyticsSummary } from "./expenseAnalytics";
 
 export type AccountOverview = {
@@ -17,5 +18,6 @@ export type FinancialOverview = {
     totalBalanceMinor: number;
     accounts: AccountOverview[];
     cashFlow: CashFlowSummary;
+    cashFlowSeries: CashFlowSeries;
     expenseAnalytics: ExpenseAnalyticsSummary;
 };

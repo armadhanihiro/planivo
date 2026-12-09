@@ -1,10 +1,8 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 
-import DashboardHeader, {
-    type DashboardPeriod,
-} from "../components/dashboard/DashboardHeader";
-
+import DashboardHeader, { type DashboardPeriod } from "../components/dashboard/DashboardHeader";
 import BalanceOverview from "../components/dashboard/BalanceOverview";
+import CashFlowChartSkeleton from "../components/dashboard/CashFlowChartSkeleton";
 import AccountsOverview from "../components/dashboard/AccountsOverview";
 import SpendingBreakdown from "../components/dashboard/SpendingBreakdown";
 import TransactionActivity from "../components/dashboard/TransactionActivity";
@@ -13,9 +11,10 @@ import { demoDataset, DEMO_REFERENCE_DATE } from "../data/demoDataset";
 import { getFinancialOverview } from "../services/financialService";
 import type { PeriodSelection } from "../types/date";
 
+const CashFlowChart = lazy(() => import("../components/dashboard/CashFlowChart"));
+
 export default function Dashboard() {
     const [period, setPeriod] = useState<DashboardPeriod>("month");
-
     const overview = useMemo(() => {
         const selection: PeriodSelection = { type: period };
 
@@ -27,6 +26,10 @@ export default function Dashboard() {
             <DashboardHeader period={period} onPeriodChange={setPeriod}/>
 
             <BalanceOverview overview={overview}/>
+
+            <Suspense fallback={<CashFlowChartSkeleton />}>
+                <CashFlowChart series={overview.cashFlowSeries} asOfDate={overview.asOfDate}/>
+            </Suspense>
 
             <div className="grid items-start gap-6 xl:grid-cols-2">
                 <AccountsOverview
